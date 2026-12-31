@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PE Activity Toolkit</title>
+<style>body{margin:0;background:#eef5f0;color:#14281f;font:16px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:16px}h1{margin:0}section{background:#fff;border:1px solid #c5d6cb;border-radius:8px;padding:14px;margin-top:12px}h2,h3{margin:6px 0;font-size:1.1rem}button,select,textarea{font:inherit;padding:8px;border:1px solid #6b8576;border-radius:6px;background:#fff;color:inherit}button[aria-pressed=true]{background:#17694a;color:#fff}select,textarea{width:100%;box-sizing:border-box}label{display:block;margin-top:8px}</style></head><body><main>
+<h1>PE Activity Toolkit</h1><p>Sample activities and simulated records only.</p>
+<div id="tabs"></div><section id="detail"></section>
+<section><h2>Class effort record</h2><p>For the whole class. No student names, scores or ranking.</p>
+<label>Effort<select id="e"><option>Most joined in and kept trying</option><option>Some needed encouragement</option><option>Activity needs changing</option></select></label>
+<label>Improvement<select id="i"><option>Clear progress since last time</option><option>Some progress</option><option>Still practising</option></select></label>
+<label>Teamwork<select id="t"><option>Shared turns and helped each other</option><option>Worked together with reminders</option><option>Needs more practice</option></select></label>
+<label>Note (no names)<textarea id="n" rows="2"></textarea></label><p><button id="save">Save record</button> <span id="msg" role="status"></span></p><h3>Records</h3><ul id="log"></ul></section></main>
+<script>
+const A=[
+{g:"Grades 1–3",n:"Colour Corners",need:"Coloured cones or paper, open space",s:["Place four colours in the corners.","Call a colour and a movement: walk, hop or skip.","Everyone moves there safely. No one is out.","Let a different child call each round."],ad:["Mobility: move arms, roll or point to the colour.","Fitness: shorter distance and rest whenever needed.","Seeing or hearing: large shapes, hand signals and a buddy."]},
+{g:"Grades 4–6",n:"Team Pass Challenge",need:"Soft balls",s:["Make teams of five or six in circles.","Pass the ball so everyone touches it.","Count passes as a team for one minute.","Try to beat your own team’s last count."],ad:["Mobility: play seated, or roll the ball.","Fitness: stand closer and take breaks.","Skill: use a larger, lighter ball or allow a bounce."]},
+{g:"Grades 7–10",n:"Choose-Your-Level Circuit",need:"Mats, rope or floor markings",s:["Warm up for five minutes.","Set four stations: steps, wall push-ups, balance, skipping.","Pairs spend one minute at each, choosing a level.","Cool down and share one thing that felt better."],ad:["Mobility: seated arm circles, punches or band pulls.","Fitness: go slower, do less or rest longer.","Skill: march instead of skip; hold a wall to balance."]}];
+let R=[{g:"Grades 1–3",t:"Simulated: most joined in, some progress, shared turns."}],c=0;
+const $=id=>document.getElementById(id),li=x=>x.map(y=>`<li>${y}</li>`).join("");
+function draw(){const a=A[c];$("tabs").innerHTML=A.map((x,k)=>`<button aria-pressed="${k==c}" data-k="${k}">${x.g}</button> `).join("");
+$("detail").innerHTML=`<h2>${a.n}</h2><p><b>You need:</b> ${a.need}</p><h3>Steps</h3><ol>${li(a.s)}</ol><h3>Ability and fitness adaptations</h3><ul>${li(a.ad)}</ul><p><b>Safety:</b> check the space and stop if anyone feels pain, dizzy or unwell.</p>`;
+$("log").textContent="";R.forEach(r=>{const l=document.createElement("li");l.textContent=r.g+": "+r.t;$("log").append(l)})}
+$("tabs").onclick=e=>{if(e.target.dataset.k){c=+e.target.dataset.k;$("msg").textContent="";draw()}};
+$("save").onclick=()=>{R.push({g:A[c].g,t:[$("e").value,$("i").value,$("t").value,$("n").value].filter(Boolean).join("; ")});draw();$("msg").textContent="Saved until you close the page."};
+draw();
+</script></body></html>
